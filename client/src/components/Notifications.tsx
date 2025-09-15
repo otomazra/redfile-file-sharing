@@ -71,7 +71,8 @@ export default function Notifications() {
             return <p key={index}>{message}</p>;
           })}
         </div>
-        <input type="text" value={input} onChange={handleChange} />
+        <input type="text" value={input} onChange={handleChange} 
+        className="border border-gray-500 rounded p-1" />
         <button onClick={sendMessage}>send</button>
       </div>
     </>

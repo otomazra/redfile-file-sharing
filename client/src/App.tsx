@@ -1,14 +1,16 @@
-import { useState } from 'react'
-import Notifications from './components/Notifications'
+import "./App.css";
+// import Notifications from "./components/Notifications.tsx";
+// import FileUploader from "./components/FileUploader.tsx";
+import Home from "./Home.tsx";
 
 function App() {
-
   return (
     <>
-    <Notifications />
-      <div></div>
+      <div>
+        <Home />
+      </div>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
