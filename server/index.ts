@@ -30,8 +30,17 @@ wsServer.on("connection", function connection(ws: WebSocket): void {
 
   users.set(userId, ws);
 
-  ws.on("message", function message(data: WebSocket.RawData): void {
-    const message: string = data.toString().trim();
+  ws.on("message", function message(data: WebSocket.RawData, isBinary: boolean): void {
+    if(isBinary){
+      console.log("We received Something binary");
+      wsServer.clients.forEach(client=>{
+        if(client !== ws && client.readyState === WebSocket.OPEN){
+          client.send(data);
+          console.log("Chunk sent");
+        }
+      })
+    }else {
+      const message: string = data.toString().trim();
     // if (!userId && message.startsWith("ID:")) {
     //   userId = message.split(":")[1]?.trim() as string;
     //   ws.send(`Welcome to our chat, ${userId}`);
@@ -74,8 +83,9 @@ wsServer.on("connection", function connection(ws: WebSocket): void {
         })
       }
     }
+  }
 
-    console.log(`Received message: ${message}`);
+    // console.log(`Received message: ${message}`);
   });
   ws.on("close", (): void => {
     if (userId) {
